@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>自动煎药助手</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f4f4f9; }
+        .container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; }
+        #timer { font-size: 4rem; font-weight: bold; margin: 20px 0; color: #e74c3c; }
+        #status { font-size: 1.2rem; color: #7f8c8d; margin-bottom: 20px; }
+        button { padding: 10px 25px; font-size: 1rem; cursor: pointer; background-color: #2ecc71; color: white; border: none; border-radius: 5px; transition: 0.3s; }
+        button:hover { background-color: #27ae60; }
+        button:disabled { background-color: #95a5a6; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>自动煎药助手</h1>
+    <div id="status">准备就绪</div>
+    <div id="timer">00:00</div>
+    <button id="startBtn">开始倒计时</button>
+</div>
+
+<script>
+    const timerDisplay = document.getElementById('timer');
+    const statusDisplay = document.getElementById('status');
+    const startBtn = document.getElementById('startBtn');
+
+    // 定义流程步骤 (时间单位：秒)
+    const steps = [
+        { name: "正在泡药", duration: 20 * 60, message: "药已泡好" },
+        { name: "正在煮开", duration: 5 * 60, message: "药已煮开" },
+        { name: "正在煎药（第一阶段）", duration: 20 * 60, message: "继续放药" },
+        { name: "正在煎药（第二阶段）", duration: 5 * 60, message: "药已煎好" }
+    ];
+
+    let currentStep = 0;
+    let countdown;
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer(duration) {
+        let timeLeft = duration;
+        updateDisplay(timeLeft);
+
+        countdown = setInterval(() => {
+            timeLeft--;
+            updateDisplay(timeLeft);
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                handleStepComplete();
+            }
+        }, 1000);
+    }
+
+    function updateDisplay(time) {
+        timerDisplay.textContent = formatTime(time);
+        statusDisplay.textContent = steps[currentStep].name;
+    }
+
+    function handleStepComplete() {
+        // 播放提示音（可选）
+        const alertMsg = steps[currentStep].message;
+        
+        // 弹窗提醒（会阻塞代码执行，直到用户关闭）
+        alert(alertMsg);
+
+        // 下一步逻辑
+        currentStep++;
+        if (currentStep < steps.length) {
+            startTimer(steps[currentStep].duration);
+        } else {
+            statusDisplay.textContent = "所有流程已完成！";
+            startBtn.disabled = false;
+            currentStep = 0;
+        }
+    }
+
+    startBtn.addEventListener('click', () => {
+        startBtn.disabled = true;
+        currentStep = 0;
+        startTimer(steps[currentStep].duration);
+    });
+</script>
+
+</body>
+</html>
