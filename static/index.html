@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>印尼中资制造业落地监控</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div id="dashboard">
+  <header id="topbar">
+    <div class="brand">
+      <span class="title">印尼中资制造业落地监控</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num" id="stat-total">—</span><span class="label">监控条目</span></div>
+      <div class="stat"><span class="num" id="stat-visible">—</span><span class="label">当前显示</span></div>
+      <div class="stat"><span class="num" id="stat-provinces">—</span><span class="label">覆盖省份</span></div>
+      <div class="stat"><span class="num" id="stat-unsited">—</span><span class="label">签约待选址</span></div>
+    </div>
+    <div class="select-group">
+      <label class="select-label" for="category-select">类别</label>
+      <select id="category-select" class="top-select"></select>
+      <label class="select-label" for="year-select">年份</label>
+      <select id="year-select" class="top-select"></select>
+    </div>
+    <a class="news-link" href="/news" title="新闻监控">◉ 新闻监控</a>
+  </header>
+  <div id="timeline">
+    <span class="tl-title">时间轴</span>
+    <input type="range" id="year-slider" min="2013" max="2026" step="1" value="2026">
+    <span class="tl-value" id="tl-value">全部年份</span>
+    <button class="tl-play" id="tl-play" title="播放/暂停">▶</button>
+    <span class="tl-hint">累计到所选年份</span>
+    <span class="tl-spacer"></span>
+    <label class="tl-color-label" for="color-select">着色</label>
+    <select id="color-select" class="top-select">
+      <option value="category">类别</option>
+      <option value="industry">产业</option>
+    </select>
+  </div>
+  <div id="body">
+    <div id="map-container">
+      <div id="map"></div>
+      <div id="legend"></div>
+    </div>
+    <button id="expandBtn" onclick="toggleSidebar()" title="展开项目列表">‹</button>
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span>监控列表</span>
+        <span class="count" id="list-count">—</span>
+        <button class="collapse-btn" id="btnCollapse" onclick="toggleSidebar()" title="折叠/展开"><span>›</span></button>
+      </div>
+      <div class="sidebar-list" id="project-list"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="locMask" onclick="closeLocate()"></div>
+<div id="locModal">
+  <h3>选定位</h3>
+  <p class="loc-sub" id="locCompany">—</p>
+  <label>省份 <span class="req">*</span></label>
+  <select id="locProv"><option value="">— 请选择 —</option></select>
+  <label>园区 <span class="opt">（可选，选园区定位更准）</span></label>
+  <select id="locPark"><option value="">不确定 / 省内其他</option></select>
+  <p class="loc-coord" id="locCoord"></p>
+  <div class="loc-foot">
+    <button class="loc-btn" onclick="closeLocate()">取消</button>
+    <button class="loc-btn primary" onclick="confirmLocate()">确认上地图</button>
+  </div>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

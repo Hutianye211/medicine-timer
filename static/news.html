@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新闻信号 · 印尼中资制造业落地监控</title>
+<style>
+:root{--bg:#0a1628;--panel:#0f2035;--card:#142a45;--border:#1e3a5f;--text:#c8dce8;
+--dim:#7a9bb5;--accent:#ffd700;--red:#ff4444;--green:#4caf50;--blue:#64b4ff;--orange:#ffa726}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text)}
+
+#topbar{display:flex;align-items:center;height:52px;padding:0 20px;background:var(--panel);
+border-bottom:1px solid var(--border);gap:14px}
+#topbar .title{font-size:15px;font-weight:600;color:#fff;margin-right:auto;white-space:nowrap}
+#topbar .status{font-size:11px;color:var(--dim);white-space:nowrap}
+#topbar .status b{color:var(--accent)}
+.btn{padding:6px 16px;border-radius:5px;border:1px solid var(--border);background:transparent;
+color:var(--text);font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{border-color:var(--accent);color:var(--accent);font-weight:600}
+.btn.primary:hover{background:var(--accent);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+#topbar .mode{font-size:10px;padding:2px 8px;border-radius:10px;
+background:rgba(76,175,80,.15);color:var(--green);border:1px solid rgba(76,175,80,.35);white-space:nowrap}
+a.back{font-size:12px;color:var(--dim);text-decoration:none;white-space:nowrap}
+a.back:hover{color:var(--accent)}
+
+#tabs{display:flex;gap:2px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--border)}
+.tab{padding:9px 20px;font-size:13px;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tab .n{font-size:11px;margin-left:4px;opacity:.75}
+
+#stats{display:flex;gap:20px;padding:8px 20px;font-size:11px;color:var(--dim);border-bottom:1px solid var(--border)}
+#stats b{color:var(--accent);font-size:13px}
+#stats b.g{color:var(--green)}
+
+#filters{display:flex;flex-wrap:wrap;gap:7px;padding:9px 20px;background:var(--panel);
+border-bottom:1px solid var(--border);align-items:center}
+#filters input,#filters select{background:var(--card);color:var(--text);border:1px solid var(--border);
+border-radius:4px;padding:5px 9px;font-size:12px;outline:none;font-family:inherit}
+#filters input:focus,#filters select:focus{border-color:var(--accent)}
+#filters input[type=text]{width:150px}
+#filters input[type=date]{width:126px}
+#filters .fgrp{display:inline-flex;align-items:center;gap:7px}
+#filters .lb{font-size:11px;color:var(--dim);white-space:nowrap}
+#filters .clr{padding:5px 11px;border-radius:4px;border:1px solid var(--border);background:transparent;
+color:var(--dim);font-size:11px;cursor:pointer;font-family:inherit}
+#filters .clr:hover{color:var(--accent);border-color:var(--accent)}
+
+#list{padding:12px 20px 40px}
+.rec{background:var(--panel);border:1px solid var(--border);border-radius:6px;
+padding:12px 14px;margin-bottom:8px;transition:border-color .2s}
+.rec:hover{border-color:#3a6a9f}
+.rec.manual{border-left:3px solid var(--blue)}
+.rec .head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.rec .star{font-size:15px;cursor:pointer;color:var(--dim);line-height:1.25;flex-shrink:0;user-select:none}
+.rec .star.on{color:var(--accent)}
+.rec .t{font-size:13.5px;font-weight:600;line-height:1.45;flex:1;min-width:0}
+.rec .t a{color:var(--text);text-decoration:none}
+.rec .t a:hover{color:var(--accent)}
+.rec .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.tg{font-size:10px;padding:2px 7px;border-radius:3px;font-weight:600;white-space:nowrap}
+.tg.投产{background:rgba(76,175,80,.18);color:var(--green)}
+.tg.开工{background:rgba(255,68,68,.18);color:var(--red)}
+.tg.签约{background:rgba(100,180,255,.18);color:var(--blue)}
+.tg.设立{background:rgba(255,215,0,.15);color:var(--accent)}
+.tg.投资公告{background:rgba(255,167,38,.18);color:var(--orange)}
+.tg.扩产{background:rgba(255,167,38,.18);color:var(--orange)}
+.tg.并购{background:rgba(180,124,255,.18);color:#c9a3ff}
+.tg.签约落地{background:rgba(255,215,0,.16);color:var(--accent)}
+.tg.增资扩产{background:rgba(255,167,38,.18);color:var(--orange)}
+.tg.收并购产能{background:rgba(180,124,255,.18);color:#c9a3ff}
+.tg.签约待选址{background:rgba(122,155,181,.2);color:#9fb8cc}
+.tg.不纳入{background:rgba(150,150,150,.14);color:#8b8b8b}
+.tg.stage{background:transparent;border:1px solid var(--border);color:var(--dim)}
+.tg.其他,.tg.搁置{background:rgba(150,150,150,.14);color:#999}
+.tg.prov{background:rgba(100,180,255,.12);color:#8fb8d8}
+.tg.park{background:rgba(255,215,0,.1);color:#d4c47a}
+.tg.co{background:rgba(255,255,255,.06);color:var(--text)}
+.tg.inv{background:rgba(76,175,80,.12);color:#7fc98a}
+.tg.src{background:transparent;color:var(--dim);border:1px solid var(--border)}
+.rec .sum{font-size:11.5px;color:var(--dim);line-height:1.55;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec .acts{display:flex;gap:6px;margin-top:7px}
+.rec .acts button{font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid var(--border);
+background:transparent;color:var(--dim);cursor:pointer;font-family:inherit}
+.rec .acts button:hover{color:var(--red);border-color:var(--red)}
+
+.loading{text-align:center;padding:50px;color:var(--dim);font-size:13px}
+.sp{display:inline-block;width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--accent);
+border-radius:50%;animation:spin .8s linear infinite;margin-bottom:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:60px 20px;color:var(--dim);font-size:13px;line-height:1.9}
+
+#drawer,#pDrawer{position:fixed;top:0;right:-460px;width:440px;height:100vh;background:var(--panel);
+border-left:1px solid var(--border);z-index:2000;transition:right .25s;overflow-y:auto;
+box-shadow:-6px 0 24px rgba(0,0,0,.5);padding:20px 22px}
+#drawer.open,#pDrawer.open{right:0}
+#drawer h3,#pDrawer h3{font-size:14px;color:#fff;margin-bottom:4px}
+#drawer .hint,#pDrawer .hint{font-size:11px;color:var(--dim);margin-bottom:16px;line-height:1.6}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:11px;color:var(--dim);margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--card);color:var(--text);
+border:1px solid var(--border);border-radius:4px;padding:6px 9px;font-size:12.5px;outline:none;font-family:inherit}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:56px}
+.fg.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#drawer .foot,#pDrawer .foot{display:flex;gap:9px;margin-top:18px}
+#drawer .foot .btn,#pDrawer .foot .btn{flex:1;text-align:center;padding:8px}
+#pMask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1500;display:none}
+#pMask.on{display:block}
+
+/* 项目库 */
+#libBar{display:none;gap:8px;align-items:center;padding:9px 20px;background:var(--panel);
+border-bottom:1px solid var(--border)}
+#libBar input{background:var(--card);color:var(--text);border:1px solid var(--border);
+border-radius:4px;padding:5px 9px;font-size:12px;outline:none;font-family:inherit;width:200px}
+#libBar input:focus{border-color:var(--accent)}
+#libBar .sp-auto{margin-left:auto}
+.lib-acts{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.lib-acts .src-link{font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap}
+.lib-acts .src-link:hover{color:var(--accent);text-decoration:underline}
+.lib-acts button{font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid var(--border);
+background:transparent;color:var(--dim);cursor:pointer;font-family:inherit}
+.lib-acts button:hover{color:var(--accent);border-color:var(--accent)}
+.lib-acts button.del:hover{color:var(--red);border-color:var(--red)}
+.fg .opt{color:var(--dim);font-weight:400}
+#vCoord{font-size:11px;color:var(--green);margin-top:-4px;margin-bottom:8px;min-height:14px}
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1500;display:none}
+#mask.on{display:block}
+
+/* 省份选择弹窗 */
+#vMask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2500;display:none}
+#vMask.on{display:block}
+#vMapping{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.94);
+width:360px;background:var(--panel);border:1px solid var(--accent);border-radius:8px;
+padding:20px 22px;z-index:2600;opacity:0;pointer-events:none;transition:all .18s;
+box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 20px rgba(255,215,0,.15)}
+#vMapping.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#vMapping h3{font-size:14px;color:#fff;margin-bottom:4px}
+#vMapping .hint{font-size:11px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+#vMapping .fg label{display:block;font-size:11px;color:var(--dim);margin-bottom:5px}
+#vMapping .fg select{width:100%;background:var(--card);color:var(--text);
+border:1px solid var(--border);border-radius:4px;padding:7px 9px;font-size:13px;
+outline:none;font-family:inherit}
+#vMapping .fg select:focus{border-color:var(--accent)}
+#vMapping .foot{display:flex;gap:9px;margin-top:16px}
+#vMapping .foot .btn{flex:1;text-align:center;padding:8px}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="title">◉ 新闻信号 · 印尼中资制造业落地</span>
+  <span class="status" id="st">—</span>
+  <button class="btn primary" id="btnCrawl" onclick="doCrawl(false)">⚡ 增量更新</button>
+  <button class="btn" onclick="doCrawl(true)" title="从 2022 年起全量重抓">⟳ 全量</button>
+  <a class="back" href="/">← 返回地图</a>
+</div>
+
+<div id="tabs">
+  <div class="tab active" data-tab="rec" onclick="switchTab('rec')">落地记录<span class="n" id="nRec"></span></div>
+  <div class="tab" data-tab="news" onclick="switchTab('news')">相关信号<span class="n" id="nNews"></span></div>
+  <div class="tab" data-tab="lib" onclick="switchTab('lib')">项目库<span class="n" id="nLib"></span></div>
+</div>
+
+<div id="stats">
+  <span>监控内记录 <b id="sRec">—</b></span>
+  <span>签约待选址 <b style="color:#9fb8cc" id="sUnsited">—</b></span>
+  <span>相关信号 <b id="sRel">—</b></span>
+  <span>不纳入 <b style="color:#8b8b8b" id="sOut">—</b></span>
+  <span>最后抓取 <b id="sLast">—</b></span>
+  <span>已上地图 <b style="color:#4caf50" id="sVer">—</b></span>
+  <span>下次 <b style="color:#64b4ff">每周一 06:00</b></span>
+</div>
+
+<div id="filters">
+  <span class="lb">搜索</span><input type="text" id="fKw" placeholder="标题/摘要">
+  <span class="lb">公司</span><input type="text" id="fCo" placeholder="企业或PT">
+  <span class="lb">类别</span><select id="fCat"><option value="">全部</option></select>
+  <span class="lb">阶段</span><select id="fStage"><option value="">全部</option></select>
+  <span class="lb">类型</span><select id="fType"><option value="全部">全部</option></select>
+  <span class="lb">省份</span><select id="fProv"><option value="">全部</option></select>
+  <span class="fgrp"><span class="lb">日期</span><input type="date" id="fFrom"><span style="color:var(--dim)">→</span>
+  <input type="date" id="fTo"></span>
+  <span class="fgrp"><span class="lb">范围</span><select id="fScope">
+    <option value="in">仅监控内</option>
+    <option value="all">全部（含不纳入）</option>
+    <option value="out">只看不纳入</option>
+  </select></span>
+  <button class="clr" onclick="clearF()">清除</button>
+</div>
+
+<div id="libBar">
+  <input type="text" id="libKw" placeholder="搜索企业 / 项目 / PT / 园区">
+  <button class="btn primary" onclick="openProject()">＋ 新增项目</button>
+  <span class="lb sp-auto" id="libCount">—</span>
+</div>
+
+<div id="list"><div class="loading"><div class="sp"></div><br>加载中…</div></div>
+
+<div id="vMask" onclick="closeVerify()"></div>
+<div id="vMapping">
+  <h3>选择项目所在地</h3>
+  <p class="hint">先选省份，再选园区；选园区会按园区坐标上地图，比省份中心更准。</p>
+  <div class="fg">
+    <label>省份 <span style="color:var(--red)">*</span></label>
+    <select id="vSelect"><option value="">— 请选择 —</option></select>
+  </div>
+  <div class="fg">
+    <label>园区 <span class="opt">（可选）</span></label>
+    <select id="vPark"><option value="">不确定 / 省内其他</option></select>
+  </div>
+  <p id="vCoord"></p>
+  <div class="foot">
+    <button class="btn" onclick="closeVerify()">取消</button>
+    <button class="btn primary" onclick="confirmVerify()">确认上地图</button>
+  </div>
+</div>
+
+<div id="pMask" onclick="closeProject()"></div>
+<div id="pDrawer">
+  <h3 id="pTitle">新增项目</h3>
+  <p class="hint">项目库是本网页自有主数据，不再依赖 Excel。带 <span style="color:var(--red)">*</span> 为必填；选园区会自动带出粗略坐标，可手改。</p>
+  <div class="fg"><label>企业 <span style="color:var(--red)">*</span></label>
+    <input type="text" id="pCompany" placeholder="如：东方雨虹"></div>
+  <div class="fg row2">
+    <div><label>印尼 PT</label><input type="text" id="pPt" placeholder="PT xxx"></div>
+    <div><label>记录ID</label><input type="text" id="pRef" placeholder="留空自动生成"></div>
+  </div>
+  <div class="fg"><label>项目名称</label>
+    <input type="text" id="pName" placeholder="如：XX印尼建材工厂（一期）"></div>
+  <div class="fg row2">
+    <div><label>省份</label><select id="pProvince"><option value="">未定</option></select></div>
+    <div><label>园区</label><select id="pPark"><option value="">不确定 / 省内其他</option></select></div>
+  </div>
+  <div class="fg row2">
+    <div><label>行业</label><input type="text" id="pIndustry" placeholder="如：建材"></div>
+    <div><label>状态</label><input type="text" id="pStatus" placeholder="如：在建（2026-04）"></div>
+  </div>
+  <div class="fg row2">
+    <div><label>投资额</label><input type="text" id="pInvest" placeholder="如：US$2.8 亿"></div>
+    <div><label>年份</label><input type="number" id="pYear" placeholder="如：2026"></div>
+  </div>
+  <div class="fg"><label>中资持股</label>
+    <input type="text" id="pHolding" placeholder="如：中国宏桥 56% / 韦立 9%"></div>
+  <div class="fg row2">
+    <div><label>电力模式</label><input type="text" id="pPower" placeholder="如：自备煤电 / PLN 150kV"></div>
+    <div><label>矿权来源</label><input type="text" id="pMining" placeholder="如：自有铝土矿 / 外购"></div>
+  </div>
+  <div class="fg row2">
+    <div><label>纬度</label><input type="text" id="pLat" placeholder="-6.2711"></div>
+    <div><label>经度</label><input type="text" id="pLng" placeholder="107.1525"></div>
+  </div>
+  <div class="fg"><label>备注</label>
+    <textarea id="pNote" placeholder="进度、产能、股东、时间依据等"></textarea></div>
+  <div class="fg"><label>来源链接</label>
+    <input type="text" id="pSource" placeholder="https://...（时间/进度依据）"></div>
+  <div class="foot">
+    <button class="btn" onclick="closeProject()">取消</button>
+    <button class="btn primary" onclick="saveProject()">保存</button>
+  </div>
+</div>
+
+<script>
+let tab='rec', meta={event_types:[],provinces:[]}, timer;
+let parkGroups={}, provinceList=[], provinceGroups=[], library=[], verifiedCount=0;
+
+function esc(s){return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''}
+function $(id){return document.getElementById(id)}
+function option(sel,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;sel.appendChild(o)}
+
+/* ---------- 园区二级菜单 ---------- */
+async function loadParks(){
+  try{
+    const d=await(await fetch('/api/parks')).json();
+    parkGroups=d.groups||{};
+    provinceList=d.provinces||Object.keys(parkGroups);
+    provinceGroups=d.province_groups||[];
+    fillProvinces('vSelect',true); fillProvinces('pProvince',false);
+    syncParks('vSelect','vPark','vCoord');
+    syncParks('pProvince','pPark');
+    $('vSelect').addEventListener('change',()=>syncParks('vSelect','vPark','vCoord'));
+    $('pProvince').addEventListener('change',()=>syncParks('pProvince','pPark'));
+    $('vPark').addEventListener('change',()=>showCoord($('vSelect').value,$('vPark').value));
+    $('pPark').addEventListener('change',fillProjectCoords);
+  }catch(e){}
+}
+function fillProvinces(id,required){
+  const sel=$(id); sel.innerHTML='';
+  option(sel,'',required?'— 请选择 —':'未定');
+  const groups = provinceGroups.length ? provinceGroups : [{island:'', provinces:provinceList}];
+  groups.forEach(g=>{
+    const og=document.createElement('optgroup');
+    if(g.island) og.label=g.island;
+    (g.provinces||[]).forEach(p=>option(og,p,p));
+    sel.appendChild(og);
+  });
+}
+function syncParks(provId,parkId,coordId){
+  const prov=$(provId).value, sel=$(parkId), list=parkGroups[prov]||[];
+  sel.innerHTML='';
+  option(sel,'',list.length?'不确定 / 省内其他':'暂无园区');
+  list.forEach(p=>option(sel,p.name,p.label));
+  if(coordId)showCoord(prov,'');
+}
+function showCoord(prov,park){
+  const el=$('vCoord'); if(!el)return;
+  const item=(parkGroups[prov]||[]).find(p=>p.name===park);
+  el.textContent = item && item.lat!=null
+    ? `≈ ${Number(item.lat).toFixed(4)}, ${Number(item.lng).toFixed(4)}（园区中心）`
+    : '';
+}
+function fillProjectCoords(){
+  const prov=$('pProvince').value, park=$('pPark').value;
+  const item=(parkGroups[prov]||[]).find(p=>p.name===park);
+  if(item && item.lat!=null){ $('pLat').value=item.lat; $('pLng').value=item.lng; }
+}
+
+async function loadStatus(){
+  try{
+    const d=await(await fetch('/api/status')).json();
+    $('sRec').textContent=d.records;
+    $('sUnsited').textContent=d.unsited||0;
+    $('sOut').textContent=d.out_of_scope||0;
+    $('sRel').textContent=d.relevant_news;
+    $('sLast').textContent=d.last_crawl;
+    fetch('/api/map-points').then(r=>r.json()).then(m=>{
+      verifiedCount = m.points ? m.points.length : 0;
+      $('sVer').textContent = verifiedCount;
+      if(tab==='lib') renderLibrary();
+    }).catch(()=>{});
+    $('nRec').textContent=d.records?'('+d.records+')':'';
+    $('nNews').textContent=d.relevant_news?'('+d.relevant_news+')':'';
+    $('nLib').textContent=d.projects?'('+d.projects+')':'';
+    $('st').innerHTML = d.last_crawl==='从未抓取'
+      ? '<b>就绪（首次建议全量）</b>'
+      : '上次 <b>'+esc(d.last_crawl)+'</b> · 下次抓取从该日至今';
+  }catch(e){}
+}
+
+async function loadMeta(){
+  try{
+    const d=await(await fetch('/api/meta')).json(); meta=d;
+    const ts=$('fType'), ps=$('fProv'), cs=$('fCat'), ss=$('fStage');
+    (d.event_types||[]).forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;ts.appendChild(o)});
+    (d.provinces||[]).forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;ps.appendChild(o)});
+    (d.categories||[]).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cs.appendChild(o)});
+    (d.stages||[]).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;ss.appendChild(o)});
+  }catch(e){}
+}
+
+function qs(){
+  const p=new URLSearchParams();
+  const kw=$('fKw').value.trim(), co=$('fCo').value.trim();
+  const ty=$('fType').value, pv=$('fProv').value;
+  const cat=$('fCat').value, st=$('fStage').value, sc=$('fScope').value;
+  const fr=$('fFrom').value, to=$('fTo').value;
+  if(kw)p.set('keyword',kw); if(co)p.set('company',co);
+  if(ty&&ty!=='全部')p.set('event_type',ty);
+  if(cat)p.set('category',cat);
+  if(st)p.set('stage',st);
+  if(sc&&sc!=='in')p.set('scope',sc);
+  if(pv)p.set('province',pv);
+  if(fr)p.set('date_from',fr); if(to)p.set('date_to',to);
+  return p.toString();
+}
+
+async function loadList(){
+  if(tab==='lib'){ return loadLibrary(); }
+  const box=$('list');
+  box.innerHTML='<div class="loading"><div class="sp"></div><br>加载中…</div>';
+  try{
+    const url = tab==='rec'?'/api/records?':'/api/news?';
+    const d=await(await fetch(url+qs())).json();
+    if(!d.items.length){
+      box.innerHTML='<div class="empty">暂无记录<br><span style="font-size:11px">'
+        +(tab==='rec'?'点「⚡ 增量更新」抓取，或到「项目库」新增':'当前筛选条件下没有相关信号')
+        +'</span></div>';
+      return;
+    }
+    box.innerHTML='';
+    d.items.forEach(n=>{
+      const el=document.createElement('div');
+      const isManual=n.origin==='manual';
+      el.className='rec'+(isManual?' manual':'');
+      el.dataset.id=n.id;
+      const title=n.source_url
+        ?`<a href="${esc(n.source_url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`
+        :esc(n.title);
+      const tags=[];
+      if(n.category)tags.push(`<span class="tg ${esc(n.category)}">${esc(n.category)}</span>`);
+      if(n.event_type)tags.push(`<span class="tg ${esc(n.event_type)}">${esc(n.event_type)}</span>`);
+      if(n.stage)tags.push(`<span class="tg stage">${esc(n.stage)}</span>`);
+      if(n.company)tags.push(`<span class="tg co">${esc(n.company)}</span>`);
+      if(n.pt)tags.push(`<span class="tg co">${esc(n.pt)}</span>`);
+      if(n.province)tags.push(`<span class="tg prov">${esc(n.province)}</span>`);
+      if(n.park)tags.push(`<span class="tg park">${esc(n.park)}</span>`);
+      if(n.product)tags.push(`<span class="tg co">${esc(n.product)}</span>`);
+      if(n.investment)tags.push(`<span class="tg inv">${esc(n.investment)}</span>`);
+      if(n.event_date)tags.push(`<span class="tg src">${esc(n.event_date)}</span>`);
+      if(n.source_name)tags.push(`<span class="tg src">${esc(n.source_name)}</span>`);
+      if(isManual)tags.push('<span class="tg src" style="color:#64b4ff;border-color:#2a5a8a">手动</span>');
+      if(n.is_ignored)tags.push('<span class="tg src" style="color:#8b8b8b;border-color:#555">已忽略</span>');
+      const sum=(n.summary && n.summary!==n.title
+        && n.summary.indexOf(n.title)<0 && n.title.indexOf(n.summary)<0)
+        ?`<div class="sum">${esc(n.summary)}</div>`:'';
+      el.innerHTML=`
+        <div class="head">
+          <span class="star ${n.is_starred?'on':''}" onclick="starRec(${n.id},this)">${n.is_starred?'★':'☆'}</span>
+          <div class="t">${title}</div>
+        </div>
+        <div class="tags">${tags.join('')}</div>
+        ${sum}
+        <div class="acts">
+          ${n.is_ignored
+            ? `<button onclick="unignoreRec(${n.id})" style="color:#8b8b8b;border-color:#555">↺ 恢复监控</button>`
+            : (n.category==='不纳入'
+              ? '<button disabled style="opacity:.5;cursor:default">不纳入监控范围</button>'
+              : (n.is_verified
+                ? `<button onclick="unverify(${n.id})" style="color:#4caf50;border-color:#4caf50">✓ 已在图上，点击撤回</button>`
+                : `<button onclick="verifyRec(${n.id})" style="color:#ffd700;border-color:#ffd700">⌖ ${n.category==='签约待选址' ? '选定省份后上地图' : '上地图'}</button>`))}
+          ${isManual?`<button onclick="delRec(${n.id})">删除</button>`:''}
+        </div>`;
+      box.appendChild(el);
+    });
+  }catch(e){
+    box.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';
+  }
+}
+
+async function starRec(id,el){
+  if(tab!=='rec')return;
+  const d=await(await fetch(`/api/records/${id}/star`,{method:'POST'})).json();
+  el.textContent=d.is_starred?'★':'☆';
+  el.classList.toggle('on',!!d.is_starred);
+}
+
+let verifyTargetId = null;
+function verifyRec(id){
+  verifyTargetId = id;
+  $('vSelect').value = '';
+  syncParks('vSelect','vPark','vCoord');
+  $('vCoord').textContent = '';
+  $('vMapping').classList.add('open');
+  $('vMask').classList.add('on');
+}
+function closeVerify(){
+  $('vMapping').classList.remove('open');
+  $('vMask').classList.remove('on');
+  verifyTargetId = null;
+}
+async function confirmVerify(){
+  if(!verifyTargetId) return;
+  const prov = $('vSelect').value;
+  const park = $('vPark').value;
+  if(!prov){ alert('请选择省份'); return; }
+  await fetch(`/api/records/${verifyTargetId}/verify?province=${encodeURIComponent(prov)}&park=${encodeURIComponent(park)}`, {method:'POST'});
+  closeVerify();
+  loadList(); loadStatus();
+}
+
+async function unverify(id){
+  await fetch(`/api/records/${id}/unverify`,{method:'POST'});
+  loadList(); loadStatus();
+}
+
+async function unignoreRec(id){
+  await fetch(`/api/records/${id}/unignore`,{method:'POST'});
+  loadList(); loadStatus();
+}
+
+async function delRec(id){
+  if(!confirm('删除这条手动记录？'))return;
+  await fetch(`/api/records/${id}`,{method:'DELETE'});
+  loadList(); loadStatus();
+}
+
+function switchTab(t){
+  tab=t;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+  $('filters').style.display = t==='lib' ? 'none' : 'flex';
+  $('libBar').style.display = t==='lib' ? 'flex' : 'none';
+  loadList();
+}
+
+async function doCrawl(isFull){
+  const b=$('btnCrawl');
+  const orig = isFull ? '⟳ 全量' : '⚡ 增量更新';
+  if(isFull && !confirm('全量重抓会从 2022 年起重新检索，耗时较长。确认执行？')) return;
+  const allBtns = document.querySelectorAll('#topbar .btn');
+  allBtns.forEach(x=>x.disabled=true);
+  b.textContent = isFull ? '⏳ 全量抓取中…' : '⏳ 增量抓取中…';
+  try{
+    const d=await(await fetch('/api/crawl?full='+(isFull?1:0),{method:'POST'})).json();
+    if(d.status==='ok'){
+      b.textContent=`✓ ${d.since} 起，新增${d.records}条`;
+      setTimeout(()=>{b.textContent=orig;allBtns.forEach(x=>x.disabled=false);loadList();loadStatus()},2500);
+    }else{
+      b.textContent='✗ 失败'; setTimeout(()=>{b.textContent=orig;allBtns.forEach(x=>x.disabled=false)},3000);
+    }
+  }catch(e){
+    b.textContent='✗ 失败'; setTimeout(()=>{b.textContent=orig;allBtns.forEach(x=>x.disabled=false)},3000);
+  }
+}
+
+/* ---------- 项目库（自有主数据） ---------- */
+async function loadLibrary(){
+  const box=$('list');
+  box.innerHTML='<div class="loading"><div class="sp"></div><br>加载中…</div>';
+  try{
+    const d=await(await fetch('/api/library')).json();
+    library=d.items||[];
+    renderLibrary();
+  }catch(e){
+    box.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';
+  }
+}
+
+function renderLibrary(){
+  const box=$('list'), kw=$('libKw').value.trim().toLowerCase();
+  const items=library.filter(n=>!kw || [n.company,n.name,n.pt,n.park,n.province,n.ref_id,n.industry]
+    .join(' ').toLowerCase().includes(kw));
+  $('libCount').textContent='共 '+library.length+' 条'
+    +(kw?' · 匹配 '+items.length:'')
+    +(verifiedCount?' · 另有 '+verifiedCount+' 条新闻核实已上图':'');
+  if(!items.length){ box.innerHTML='<div class="empty">没有匹配的项目</div>'; return; }
+  box.innerHTML='';
+  items.forEach(n=>{
+    const el=document.createElement('div');
+    el.className='rec';
+    const tags=[];
+    if(n.category)tags.push(`<span class="tg ${esc(n.category)}">${esc(n.category)}</span>`);
+    if(n.stage)tags.push(`<span class="tg stage">${esc(n.stage)}</span>`);
+    if(n.province)tags.push(`<span class="tg prov">${esc(n.province)}</span>`);
+    if(n.park)tags.push(`<span class="tg park">${esc(n.park)}</span>`);
+    if(n.year)tags.push(`<span class="tg src">${n.year}</span>`);
+    if(n.invest&&n.invest!=='未披露')tags.push(`<span class="tg inv">${esc(n.invest)}</span>`);
+    tags.push(`<span class="tg src">${esc(n.ref_id||'')}</span>`);
+    if(n.is_ignored)tags.push('<span class="tg 不纳入">已忽略</span>');
+    const dd=[];
+    if(n.holding)dd.push('持股：'+n.holding);
+    if(n.power_mode)dd.push('电力：'+n.power_mode);
+    if(n.mining_source)dd.push('矿权：'+n.mining_source);
+    el.innerHTML=`
+      <div class="head">
+        <div class="t">${esc(n.company||'—')}${n.name?' · '+esc(n.name):''}</div>
+        <div class="lib-acts">
+          ${n.source_url?`<a class="src-link" href="${esc(n.source_url)}" target="_blank" rel="noopener" title="时间/进度依据">依据 →</a>`:''}
+          ${n.is_ignored?`<button onclick="restoreProject(${n.id})">恢复</button>`:''}
+          <button onclick="openProject(${n.id})">编辑</button>
+          <button class="del" onclick="delProject(${n.id})">删除</button>
+        </div>
+      </div>
+      <div class="tags">${tags.join('')}</div>
+      <div class="sum">${esc(n.status||'—')}${n.pt?' · '+esc(n.pt):''}${n.industry?' · '+esc(n.industry):''}${n.note?' · '+esc(n.note):''}</div>
+      ${dd.length?`<div class="sum">${esc(dd.join(' · '))}</div>`:''}`;
+    box.appendChild(el);
+  });
+}
+
+let editingProject=null;
+function openProject(id){
+  editingProject=id||null;
+  const p=id?library.find(x=>x.id===id):null;
+  $('pTitle').textContent=p?'编辑项目':'新增项目';
+  $('pCompany').value=p?p.company||'':'';
+  $('pPt').value=p?p.pt||'':'';
+  $('pRef').value=p?p.ref_id||'':'';
+  $('pName').value=p?p.name||'':'';
+  $('pIndustry').value=p?p.industry||'':'';
+  $('pStatus').value=p?p.status||'':'';
+  $('pInvest').value=p&&p.invest!=='未披露'?p.invest||'':'';
+  $('pYear').value=p&&p.year?p.year:'';
+  $('pHolding').value=p?p.holding||'':'';
+  $('pPower').value=p?p.power_mode||'':'';
+  $('pMining').value=p?p.mining_source||'':'';
+  $('pNote').value=p?p.note||'':'';
+  $('pSource').value=p?p.source_url||'':'';
+  $('pProvince').value=p?p.province||'':'';
+  syncParks('pProvince','pPark');
+  if(p&&p.park){
+    const list=parkGroups[$('pProvince').value]||[];
+    if(!list.some(x=>x.name===p.park)){
+      option($('pPark'),p.park,p.park+'（原记录，未匹配园区库）');
+    }
+    $('pPark').value=p.park;
+  }
+  $('pLat').value=p&&p.lat!=null?p.lat:'';
+  $('pLng').value=p&&p.lng!=null?p.lng:'';
+  $('pDrawer').classList.add('open');
+  $('pMask').classList.add('on');
+}
+function closeProject(){
+  $('pDrawer').classList.remove('open');
+  $('pMask').classList.remove('on');
+}
+async function saveProject(){
+  const company=$('pCompany').value.trim();
+  if(!company){ alert('企业名称必填'); return; }
+  const num=id=>{const v=$(id).value.trim(); return v===''?null:Number(v)};
+  const body={
+    ref_id:$('pRef').value.trim(),
+    company:company,
+    pt:$('pPt').value.trim(),
+    name:$('pName').value.trim(),
+    province:$('pProvince').value,
+    park:$('pPark').value,
+    industry:$('pIndustry').value.trim(),
+    invest:$('pInvest').value.trim(),
+    status:$('pStatus').value.trim(),
+    year:num('pYear'),
+    lat:num('pLat'),
+    lng:num('pLng'),
+    holding:$('pHolding').value.trim(),
+    power_mode:$('pPower').value.trim(),
+    mining_source:$('pMining').value.trim(),
+    note:$('pNote').value.trim(),
+    source_url:$('pSource').value.trim()
+  };
+  const url = editingProject ? `/api/library/${editingProject}` : '/api/library';
+  const method = editingProject ? 'PUT' : 'POST';
+  const d=await(await fetch(url,{method,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)})).json();
+  if(d.status==='ok'){ closeProject(); loadLibrary(); loadStatus(); }
+  else alert('保存失败：'+(d.message||'未知错误'));
+}
+async function delProject(id){
+  const p=library.find(x=>x.id===id);
+  if(!confirm('删除项目「'+(p?p.company:'')+'」？该操作不可撤销。'))return;
+  await fetch(`/api/library/${id}`,{method:'DELETE'});
+  loadLibrary(); loadStatus();
+}
+
+async function restoreProject(id){
+  await fetch(`/api/library/${id}/unignore`,{method:'POST'});
+  loadLibrary(); loadStatus();
+}
+
+['fKw','fCo'].forEach(id=>$(id).addEventListener('input',()=>{
+  clearTimeout(timer); timer=setTimeout(loadList,400)}));
+$('libKw').addEventListener('input',()=>{ if(tab==='lib') renderLibrary(); });
+['fCat','fStage','fType','fProv','fFrom','fTo','fScope'].forEach(id=>$(id).addEventListener('change',loadList));
+function clearF(){
+  ['fKw','fCo','fFrom','fTo'].forEach(id=>$(id).value='');
+  $('fType').value='全部'; $('fProv').value='';
+  $('fCat').value=''; $('fStage').value=''; $('fScope').value='in';
+  loadList();
+}
+
+loadStatus(); loadMeta(); loadParks(); loadList();
+setInterval(loadStatus,60000);
+</script>
+</body>
+</html>

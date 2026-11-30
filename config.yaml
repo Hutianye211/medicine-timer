@@ -1,0 +1,82 @@
+# 监控口径：中资制造业落地印尼，只跟踪四类
+#   签约落地   已签约且已选址（含在建、投产、已入驻）
+#   签约待选址 已签约但尚未确定省份/园区
+#   增资扩产   现有产能增资、扩产、扩建、技改、二三期
+#   收并购产能 收购/并购现有工厂、产线、产能
+# 不纳入：财务投资（证券/基金/理财/定增/可转债/参股不控股）、EPC 中标、
+#         终止搁置、股权内部划转、纯公告噪音
+crawl:
+  max_pages_per_source: 5
+  delay_seconds: 2
+  request_timeout: 25
+keywords:
+  primary:
+  - 印尼
+  - 印度尼西亚
+  secondary:
+  - 投资建设
+  - 设立子公司
+  - 境外投资
+  - 签约
+  - 奠基
+  - 投产
+  - 开工
+  - 海外基地
+  - 新建工厂
+  - 生产基地
+  - 扩产
+  - 增资
+  - 股权收购
+  - 并购
+target_companies:
+- PT HSG Material Indonesia
+- 爱玛科技
+- 光弘科技
+- 徐工
+- 菲诺
+- 安井食品
+- 山东优盛轮胎橡胶
+- 恒通物流
+- 众泰汽车
+- 远星橡胶
+- 吉利汽车
+- 乐亿通
+- roypow
+- PT Chandra Asri Alkali
+- PT Amman Mineral Internasional
+- 安利材料科技
+- PT Bintan Cellular Indonesia
+- 卓和控股
+- 安仑化工
+- 紫光股份
+- 南山铝业
+- 润泽智算
+- 众鑫环保
+- 日上集团
+- 润建股份
+- PT Pupuk Sriwidjaja
+- 天赐高新材料
+- PT Pupuk Kaltim
+- PT Guang Ching Nickel Cobalt
+- Eno Prima
+- PT Angel Yeast Budi Indonesia
+sources:
+  cninfo:
+    enabled: true
+    base_url: http://www.cninfo.com.cn
+  goalfore:
+    enabled: true
+    base_url: https://news.goalfore.cn
+  google_news_rss:
+    enabled: true
+    base_url: https://news.google.com/rss
+  indonesian_media:
+    enabled: true
+    feeds:
+    - https://www.antaranews.com/rss/finance
+    - https://www.bisnis.com/rss/?channel=ekonomi
+schedule:
+  day_of_week: mon
+  hour: 6
+  minute: 0
+  mode: incremental
